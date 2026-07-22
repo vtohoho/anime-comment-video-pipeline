@@ -1,0 +1,67 @@
+project:
+  id: futsutsuka_akujo_s01e02
+  title: "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～"
+  episode_number: 2
+  episode_title: "ここで、暮らすのですか？"
+  spoiler_limit: "アニメ第2話まで"
+
+reddit:
+  subreddits: [anime]
+  search_queries:
+    - '"Though I Am an Inept Villainess" episode 2'
+    - '"Futsutsuka na Akujo" episode 2'
+  thread_urls: []
+  max_threads: 8
+  max_comments_per_thread: 500
+  request_delay_seconds: 1.1
+
+filtering:
+  minimum_length: 24
+  duplicate_similarity: 0.86
+  spoiler_terms: ["light novel", "manga later", "next volume", "原作では", "小説では", "later on", "future arc"]
+  explicit_terms: ["[removed]", "[deleted]"]
+  blocked_terms: []
+
+script:
+  target_minutes: 10.0
+  acceptable_min_minutes: 9.5
+  acceptable_max_minutes: 10.5
+  japanese_chars_per_minute: 340
+  min_characters: 3000
+  max_characters: 3800
+  require_reviewed_episode_facts: true
+
+voicevox:
+  base_url: "http://127.0.0.1:50021"
+  speaker_id: 30
+  speaker_credit: "VOICEVOX:No.7"
+  speed_scale: 1.02
+  pitch_scale: -0.02
+  intonation_scale: 0.95
+  volume_scale: 1.0
+  output_sampling_rate: 48000
+  timeout_seconds: 120
+
+subtitles:
+  max_fullwidth_chars_per_line: 20
+  max_lines: 2
+  minimum_cue_seconds: 1.2
+
+video:
+  width: 1920
+  height: 1080
+  fps: 30
+  background_color: "#081827"
+  ffmpeg_path: ""
+  ffprobe_path: ""
+  burn_subtitles: false
+  bgm_volume: 0.10
+  narration_volume: 1.0
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  output_dir: output
+  assets_approved_dir: assets/approved
+  assets_bgm_dir: assets/bgm
+  log_dir: logs

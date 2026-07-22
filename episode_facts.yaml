@@ -1,0 +1,10 @@
+reviewed: false
+reviewer: ""
+reviewed_at: ""
+spoiler_scope: "アニメ第2話まで"
+facts:
+  - id: episode_identity
+    text: "対象は第2話『ここで、暮らすのですか？』です。"
+allowed_names:
+  - "ふつつかな悪女ではございますが"
+notes: "本編を視聴して確認した出来事・人物名だけを追記してください。"

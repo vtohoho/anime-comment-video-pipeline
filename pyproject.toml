@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anime-reddit-video"
+version = "0.1.0"
+description = "Traceable Reddit anime reaction video pipeline"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0,<7",
+  "requests>=2.31,<3",
+  "praw>=7.8,<8",
+  "Pillow>=10,<12",
+  "numpy>=1.26,<3",
+]
+
+[project.scripts]
+anime-reddit-video = "anime_reddit_video.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

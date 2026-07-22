@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "fetched_at": "2026-07-22T00:00:00+00:00",
+  "mode": "demo_synthetic_not_reddit",
+  "threads": [
+    {
+      "id": "t3_demo001",
+      "title": "DEMO synthetic discussion - episode 2",
+      "url": "https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/",
+      "subreddit": "anime",
+      "created_utc": "2026-07-21T12:00:00+00:00",
+      "score": 120,
+      "comments": [
+        {"id":"t1_demo001","parent_id":"t3_demo001","body":"I enjoyed the episode because the character reactions were allowed to carry the emotional change instead of an explanatory speech.","score":48,"created_utc":"2026-07-21T12:05:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo001/"},
+        {"id":"t1_demo002","parent_id":"t3_demo001","body":"The visual direction used color and framing effectively; even without knowing the source, the contrast felt easy to read.","score":35,"created_utc":"2026-07-21T12:08:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo002/"},
+        {"id":"t1_demo003","parent_id":"t1_demo001","body":"I agree about the characterization, although one transition in the story felt rushed and could confuse a first-time viewer.","score":29,"created_utc":"2026-07-21T12:12:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo003/"},
+        {"id":"t1_demo004","parent_id":"t3_demo001","body":"The voice acting sounded strong to me because the performance changed the meaning of otherwise restrained lines.","score":27,"created_utc":"2026-07-21T12:16:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo004/"},
+        {"id":"t1_demo005","parent_id":"t3_demo001","body":"The pacing was mostly good, but the middle section moved slowly compared with the opening and closing scenes.","score":22,"created_utc":"2026-07-21T12:20:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo005/"},
+        {"id":"t1_demo006","parent_id":"t1_demo002","body":"A repeated visual symbol might be foreshadowing, though that is only my theory based on this episode.","score":20,"created_utc":"2026-07-21T12:23:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo006/"},
+        {"id":"t1_demo007","parent_id":"t3_demo001","body":"I wonder what the next episode will prioritize: the immediate character conflict or the broader story question.","score":18,"created_utc":"2026-07-21T12:26:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo007/"},
+        {"id":"t1_demo008","parent_id":"t3_demo001","body":"The soundtrack stayed understated, which worked well for me and kept the scene direction from feeling too forceful.","score":17,"created_utc":"2026-07-21T12:30:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo008/"},
+        {"id":"t1_demo009","parent_id":"t3_demo001","body":"Overall this was a good episode, especially when it trusted the audience to notice small changes in the characters.","score":16,"created_utc":"2026-07-21T12:34:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo009/"},
+        {"id":"t1_demo010","parent_id":"t1_demo005","body":"I had the opposite reaction to the slow section because the extra time made the character tension more convincing.","score":14,"created_utc":"2026-07-21T12:38:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo010/"},
+        {"id":"t1_demo011","parent_id":"t3_demo001","body":"The adaptation seems clear on its own so far; comparison with the novel is unnecessary for discussing this episode.","score":12,"created_utc":"2026-07-21T12:42:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo011/"},
+        {"id":"t1_demo012","parent_id":"t3_demo001","body":"A small joke landed for me because it also revealed something about the character rather than stopping the story.","score":11,"created_utc":"2026-07-21T12:46:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo012/"},
+        {"id":"t1_demo013","parent_id":"t3_demo001","body":"The art was consistent, though I noticed one composition that made the spatial relationship harder to understand.","score":9,"created_utc":"2026-07-21T12:49:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo013/"},
+        {"id":"t1_demo014","parent_id":"t3_demo001","body":"lol","score":30,"created_utc":"2026-07-21T12:52:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo014/"},
+        {"id":"t1_demo015","parent_id":"t3_demo001","body":"In the next volume the hidden answer is revealed and later on every character learns it.","score":8,"created_utc":"2026-07-21T12:55:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo015/"},
+        {"id":"t1_demo016","parent_id":"t3_demo001","body":"The voice actor and music worked together well, but I would have preferred a little more silence before the final beat.","score":7,"created_utc":"2026-07-21T12:58:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo001/demo_synthetic_discussion/demo016/"}
+      ]
+    },
+    {
+      "id": "t3_demo002",
+      "title": "DEMO synthetic weekly reactions - episode 2",
+      "url": "https://www.reddit.com/r/anime/comments/demo002/demo_synthetic_weekly_reactions/",
+      "subreddit": "anime",
+      "created_utc": "2026-07-21T14:00:00+00:00",
+      "score": 75,
+      "comments": [
+        {"id":"t1_demo017","parent_id":"t3_demo002","body":"My favorite part was the restrained direction because it gave the character conflict room without declaring one side correct.","score":26,"created_utc":"2026-07-21T14:05:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo002/demo_synthetic_weekly_reactions/demo017/"},
+        {"id":"t1_demo018","parent_id":"t3_demo002","body":"I liked the story structure, while the amount of setup may be a problem for viewers expecting a faster payoff.","score":21,"created_utc":"2026-07-21T14:10:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo002/demo_synthetic_weekly_reactions/demo018/"},
+        {"id":"t1_demo019","parent_id":"t1_demo017","body":"The framing repeatedly separated the characters, so I read the composition as part of the episode's emotional argument.","score":18,"created_utc":"2026-07-21T14:14:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo002/demo_synthetic_weekly_reactions/demo019/"},
+        {"id":"t1_demo020","parent_id":"t3_demo002","body":"This episode was enjoyable overall, but one plot explanation arrived later than I wanted and briefly caused confusion.","score":15,"created_utc":"2026-07-21T14:18:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo002/demo_synthetic_weekly_reactions/demo020/"},
+        {"id":"t1_demo021","parent_id":"t3_demo002","body":"I expect the next episode to test whether the current characterization remains consistent under new pressure.","score":13,"created_utc":"2026-07-21T14:22:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo002/demo_synthetic_weekly_reactions/demo021/"},
+        {"id":"t1_demo022","parent_id":"t3_demo002","body":"The animation was not flashy, yet the facial acting made the scene readable and that tradeoff worked for me.","score":12,"created_utc":"2026-07-21T14:26:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo002/demo_synthetic_weekly_reactions/demo022/"},
+        {"id":"t1_demo023","parent_id":"t3_demo002","body":"The repeated wording could be a hint, but this is an unconfirmed theory rather than something the episode proves.","score":10,"created_utc":"2026-07-21T14:30:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo002/demo_synthetic_weekly_reactions/demo023/"},
+        {"id":"t1_demo024","parent_id":"t3_demo002","body":"Overall this was a good episode, especially when it trusted the audience to notice small changes in the characters.","score":6,"created_utc":"2026-07-21T14:34:00+00:00","permalink":"https://www.reddit.com/r/anime/comments/demo002/demo_synthetic_weekly_reactions/demo024/"}
+      ]
+    }
+  ]
+}
