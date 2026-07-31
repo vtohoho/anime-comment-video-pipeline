@@ -11,9 +11,17 @@ reddit:
     - '"Though I Am an Inept Villainess" episode 2'
     - '"Futsutsuka na Akujo" episode 2'
   thread_urls: []
-  max_threads: 8
-  max_comments_per_thread: 500
+  max_threads: 3
+  max_comments_per_thread: 100
   request_delay_seconds: 1.1
+
+compliance:
+  raw_retention_hours: 48
+  revalidate_before_build: true
+  revalidation_max_age_hours: 24
+  allowed_subreddits: [anime]
+  hard_max_threads: 3
+  hard_max_comments_per_thread: 100
 
 filtering:
   minimum_length: 24

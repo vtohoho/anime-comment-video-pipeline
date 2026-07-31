@@ -8,9 +8,10 @@ from typing import Any
 
 from .analysis import process_raw
 from .common import load_yaml, log_event, read_json, utc_now, write_json
+from .compliance import purge_expired_reddit_data
 from .media import build_video, generate_audio, generate_subtitles, generate_visuals, write_youtube_description
 from .qa import run_qa
-from .reddit_client import fetch_reddit
+from .reddit_client import fetch_reddit, revalidate_before_build
 from .script_writer import generate_script
 
 
@@ -49,12 +50,18 @@ def _build(config: dict[str, Any], root: Path, log_path: Path, raw_path: Path, d
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build a traceable Japanese Reddit anime reaction video")
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("fetch", "build", "demo"):
+    for name in ("fetch", "build", "demo", "cleanup"):
         child = sub.add_parser(name)
         child.add_argument("--config", type=Path, default=Path("config.yaml"))
     args = parser.parse_args(argv)
     config, root, log_path = _load(args.config)
     try:
+        if args.command == "cleanup":
+            removed = purge_expired_reddit_data(config, root, log_path)
+            for path in removed:
+                print(f"deleted: {path}")
+            print(f"deleted_count: {len(removed)}")
+            return 0
         if args.command == "fetch":
             path = fetch_reddit(config, root, log_path)
             print(path)
@@ -68,6 +75,9 @@ def main(argv: list[str] | None = None) -> int:
             raw = root / config["paths"]["raw_dir"] / f"reddit_{config['project']['id']}.json"
             if not raw.exists():
                 raise RuntimeError(f"Raw data not found: {raw}. Run fetch first.")
+            if config.get("compliance", {}).get("revalidate_before_build", True):
+                report = revalidate_before_build(config, root, log_path, raw)
+                print(f"compliance_report: {report}")
             outputs = _build(config, root, log_path, raw, demo=False)
         for key, value in outputs.items():
             print(f"{key}: {value}")
