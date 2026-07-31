@@ -1,72 +1,127 @@
 # Reddit anime reaction video pipeline
 
-Redditの公式APIで取得した複数スレッドを、出典IDを保ったまま安全に整理し、
-日本語の台本、VOICEVOX音声、SRT字幕、権利安全な1920x1080動画、YouTube概要欄、
-QAレポートへ変換する半自動パイプラインです。
+Redditの公式Data APIから取得した少量の公開エピソード議論を、人手で確認できる日本語の
+要約、台本、VOICEVOX音声、SRT字幕、権利上安全な動画へ変換する個人用の
+read-onlyパイプラインです。
 
-初期ターゲットは次の作品・話数です。
+初期対象:
 
 - ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～
 - 第2話「ここで、暮らすのですか？」
 
-## 安全上の境界
+## Current use and commercial status
 
-- Reddit本文は内部処理用JSONにのみ保持し、動画と台本では原則として要約を使います。
-- 実データの台本生成前に `episode_facts.yaml` の人手確認が必須です。
-- 原作先行ネタバレ、露骨・攻撃的表現、削除済み投稿は除外します。
-- アニメ映像、公式画像、音楽、Redditスクリーンショットは取得しません。
-- `assets/approved/` と `assets/bgm/` 以外の外部素材は動画へ入りません。
-- デモは合成コメントとテスト音声で、公開用ではありません。
+This application is currently personal and non-commercial. It will not be used
+for a monetized video, sponsored content, paid service, advertisement-supported
+product, or other commercial purpose unless Reddit grants separate explicit
+written commercial permission.
 
-## セットアップ
+## Reddit access scope
+
+- OAuth and PRAW only; no HTML scraping or unofficial endpoint fallback.
+- Read-only access to `r/anime`.
+- Each run is manually initiated for one specified anime episode.
+- Hard limit: 3 public threads and 100 comments per thread.
+- No posting, voting, private messaging, moderation, or access to private data.
+- No collection or display of Reddit usernames.
+- A descriptive User-Agent is required:
+  `windows:anime-comment-video:0.1 (by /u/REDDIT_ACCOUNT)`
+- API errors and unsuccessful fetches are retained in a local JSONL log.
+
+Changing `config.yaml` beyond the hard limits or allowed subreddit causes the
+application to stop before making an API request.
+
+## Data flow and AI statement
+
+1. Public thread and comment data is fetched locally through Reddit OAuth.
+2. Raw JSON is stored temporarily under `data/raw/`.
+3. Deterministic local filtering groups similar reactions and excludes deleted,
+   removed, explicit, abusive, and likely source-material-spoiler comments.
+4. A human reviews episode facts, exclusions, summaries, and source IDs.
+5. The video displays aggregate paraphrases, not Reddit screenshots or usernames.
+6. Only short quotations may be used after human review and attribution.
+
+Reddit data is not used to train or fine-tune any machine-learning or AI model.
+The repository has no external LLM API integration and does not transmit raw
+Reddit comments to an AI provider. If this architecture changes, a new policy
+review and any required written approval must be obtained before use.
+
+## Deletion handling and retention
+
+- Live raw data has a maximum configured retention period of 48 hours.
+- `fetch`, `build`, and `cleanup` delete expired live payloads and known derived
+  processed JSON files.
+- `build` re-queries every stored thread and comment immediately before a live
+  build. Missing, removed, or deleted items are removed from the local payload.
+- A compliance report is written to
+  `data/processed/compliance_report.json`.
+- Expired live data cannot be used for a build; it must be fetched again.
+- Demo fixtures are synthetic and are not deleted by retention cleanup.
+
+For a strict 48-hour guarantee even when the pipeline is otherwise idle, schedule
+the following command at least daily using Windows Task Scheduler:
 
 ```powershell
-cd anime_reddit_video
+.venv\Scripts\python -m anime_reddit_video.cli cleanup --config config.yaml
+```
+
+The operator must re-run the compliance check before publication and remove or
+revise any unpublished artifact affected by a Reddit deletion. This project does
+not automate YouTube publication.
+
+## Copyright and safety boundaries
+
+- Anime footage, official images, music, and Reddit screenshots are not fetched.
+- Only user-provided licensed assets from `assets/approved/` and `assets/bgm/`
+  may enter the video.
+- Raw comments remain internal; video cards use paraphrased aggregate trends.
+- Original-source spoilers beyond the specified episode are filtered and reviewed.
+- A minority opinion is never presented as the consensus of Reddit.
+- The demo uses synthetic comments and test audio and is not publishable.
+
+## Setup
+
+```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m pip install -e .
 Copy-Item .env.example .env
 ```
 
-`.env` にReddit applicationの値を設定します。script型ユーザー認証は使わず、
-read-only application credentialsを想定しています。認証情報はログへ出しません。
+Set approved Reddit application credentials in `.env`. Never commit `.env`.
+Start VOICEVOX Engine at `http://127.0.0.1:50021` for a live build.
 
-VOICEVOX Engineを `http://127.0.0.1:50021` で起動してください。既定話者はNo.7
-（speaker ID 30）です。VOICEVOXが利用できない場合、通常実行は失敗します。
-`--demo` のときだけ、メディア工程確認用の合成テスト音を使用できます。
-
-## 実行
+## Commands
 
 ```powershell
-# 1. Reddit公式APIから取得（検索語とURLはconfig.yamlで指定）
+# Fetch narrowly scoped live data through the approved Reddit API
 python -m anime_reddit_video.cli fetch --config config.yaml
 
-# 2. フィルタ、分析、台本、音声、字幕、動画、QA
+# Revalidate live Reddit items, then build all artifacts
 python -m anime_reddit_video.cli build --config config.yaml
 
-# APIキーなしで全工程を確認
+# Purge live data older than the configured retention period
+python -m anime_reddit_video.cli cleanup --config config.yaml
+
+# Run the full pipeline with synthetic fixtures and test audio
 python -m anime_reddit_video.cli demo --config config.yaml
 
-# このリポジトリで同梱ランタイムとproject-local .vendorを使う場合
-.\run_demo.ps1
-
-# テスト
+# Run unit tests
 python -m unittest discover -s tests -v
 ```
 
-`fetch` は `data/raw/reddit_*.json`、処理結果は `data/processed/`、成果物は
-`output/`、実行ログは `logs/` に保存されます。エラー時にもJSONLログを残します。
+## Required human review
 
-## 人手確認ポイント
+1. Confirm only episode facts visible through the specified episode in
+   `episode_facts.yaml`, then set `reviewed: true`.
+2. Review exclusions, duplicate grouping, sentiment, and spoiler flags.
+3. Verify every script paragraph's source IDs and fact/opinion/speculation label.
+4. Confirm `output/qa/report.json` contains no failures.
+5. Confirm `data/processed/compliance_report.json` was generated immediately
+   before the live build and contains no unexpected removals.
+6. Record every user-supplied asset and license in `assets/licenses.yaml`.
+7. Confirm the intended publication remains non-commercial unless separate
+   written commercial approval has been obtained.
 
-1. `episode_facts.yaml` に第2話までで映像確認できた事実だけを記入し、
-   `reviewed: true` にする。
-2. `data/processed/excluded_comments.json` の除外理由と、
-   `analysis.json` の原作ネタバレ候補を確認する。
-3. `output/script/script.md` の `[本編事実]`、`[Reddit意見]`、
-   `[投稿者考察]`、`[未確認推測]` の区別と各 `source_ids` を確認する。
-4. `output/qa/report.json` が `fail` を含まないことを確認する。
-5. 使用許諾済み素材のライセンスを `assets/licenses.yaml` に記録する。
-
-Reddit APIの利用条件・レート制限は変更され得るため、運用前にRedditの最新Developer
-TermsとData API Termsも確認してください。
+Always review the current Responsible Builder Policy, Developer Terms, and Data
+API Terms before live use. An API credential is not included in this repository.
